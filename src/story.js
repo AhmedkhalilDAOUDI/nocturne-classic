@@ -12,6 +12,7 @@ const Story = (() => {
     vera:['Vera Cross','Croupier','staff',1,1],
     drink:['The house list','Garnet Bar','details',0,0],
     phone:['House telephone','Salon Rouge','details',1,0],
+    julia:['Julia Moreau','Meridian switchboard · Extension 86','details',1,0],
     june:['June Bell','On the line · WMR','details',1,0],
     cat:['The onyx panther','Observatory','details',0,1],
     photo:['A silver negative','Garnet Bar','details',1,1]
@@ -116,7 +117,30 @@ const Story = (() => {
       case 'wire':return again('vera','It’s a private line to the radio people and a very public line to the hotel kitchen. Take care which one you order eggs from.', ['Lift the receiver.','phone']);
       case 'phone':return panel(id,f.call?'June has left the studio line open. A pencil taps in time at the far end.':'The operator picks up before the first ring. “Meridian switchboard. Who may I connect you to?”',
         [f.call?'Listen in.':'The clock tower, please.',f.call?'listen':f.signal?'call':'busy',f.signal&&!f.call?{call:true}:{}],
-        ['The hotel kitchen.','eggs'],['The front desk.','desk'],['Hang up.','exit']);
+        ['The hotel kitchen.','eggs'],['The front desk.','desk'],['Can I speak to the operator?','julia'],['Hang up.','exit']);
+      case 'julia':
+        return panel(id, f.ending?'I kept the line open a minute after the song. Neither sister said a word. I had a desk full of blinking lights, and for once I let them wait.':
+          f.juliaNote==='promise'?'That promise is still here in pencil. Next to it I drew a little clock with no hands.':
+          f.juliaNote==='quiet'?'I haven’t let anyone have that spare line. If you need a minute, it’s still yours.':
+          j?'Julia Moreau. And before you ask, that hum is the laundry lift, not my wiring. Give it another second. There. You can hear Leon again.':
+            'Julia Moreau. You’re Vivian Ward, aren’t you? Your column said the city never sleeps. It does at four seventeen. I sit right here and hear it happen.',
+          ['What do people call about this late?','juliaNight'],
+          ['Could you leave a line open?','juliaLine'],
+          ['Back to the switchboard.','phone'],bye);
+      case 'juliaNight':
+        return panel('julia','A man in Queens calls every Thursday to make sure the station clock is slow. Says he met his wife under it and owes it seven minutes. I tell him it’s slow.',
+          ['What else do you keep for people?','juliaLine'],['Back to the switchboard.','phone'],bye);
+      case 'juliaLine':
+        return panel('julia',f.call?'June’s line is hers. I’ve got a spare one if you’d like it. Shall I put anything beside the number?':'I can hold a spare line all night. What shall I write beside the number?',
+          ['“Call her in the morning.”','juliaPromise',{juliaNote:'promise'}],
+          ['Leave it blank.','juliaQuiet',{juliaNote:'quiet'}],
+          ['Back to the switchboard.','phone']);
+      case 'juliaPromise':
+        return panel('julia','In pencil, then. A person should be allowed to change their mind right up until they dial.',
+          ['Back to the switchboard.','phone'],['Hang up.','exit']);
+      case 'juliaQuiet':
+        return panel('julia','All right. Put the receiver to your ear for a second. That isn’t an empty line. That’s rain on the cable outside.',
+          ['Back to the switchboard.','phone'],['Hang up.','exit']);
       case 'busy':return panel('phone','“The desk goes live when the blue window under the clock flashes twice. Check through any of the big windows, dear, then give me a ring.”',
         ['Go to the telescope.','room:lookout'],['Hang up.','exit']);
       case 'call':return panel('june',j?'Julian? I thought I recognized the hum on that line. Celeste sent you, didn’t she?':'Vivian Ward? I read your column. If this is about my sister, I’d rather keep it out of the papers.',

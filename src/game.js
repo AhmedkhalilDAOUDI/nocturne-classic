@@ -9,7 +9,7 @@
   const c=$('#painting').getContext('2d',{alpha:false}), spark=$('#sparks').getContext('2d');
   const reduce=matchMedia('(prefers-reduced-motion:reduce)');
   const icon=(name,type='icon')=>`<svg aria-hidden="true" class="${type}"><use href="#${name}"/></svg>`;
-  const keyRoot='nocturne.1.';
+  const keyRoot='nocturne.classic.julia.preview.1.';
   const player={x:816,y:778,hero:'julian',facing:1,distance:0,moving:false,away:false};
   const held=new Set();
   let mode='title', overlay='', game, target=null, nearby=null, drag=null, suppress=0;
